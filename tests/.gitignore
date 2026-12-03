@@ -1,0 +1,3 @@
+# Compile fixture output and local secrets
+/.esphome/
+/secrets.yaml

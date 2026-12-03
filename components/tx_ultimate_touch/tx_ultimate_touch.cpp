@@ -29,7 +29,6 @@ namespace esphome
       ESP_LOGCONFIG(TAG, "  Long press X offset: %u", static_cast<unsigned>(this->long_press_x_offset_));
       ESP_LOGCONFIG(TAG, "  Long press time triggers: %u", static_cast<unsigned>(this->long_press_time_triggers_.size()));
       ESP_LOGCONFIG(TAG, "  CRC validation: %s", this->validate_crc_enabled_ ? "enabled" : "disabled");
-      this->check_uart_settings(115200, 1, uart::UART_CONFIG_PARITY_NONE, 8);
     }
 
     void TxUltimateTouch::reset_parser_()

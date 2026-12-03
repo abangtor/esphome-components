@@ -24,3 +24,24 @@ The repository follows ESPHome's external component layout:
 ```text
 components/<component_name>/
 ```
+
+## TX Ultimate UART validation
+
+`tx_ultimate_touch` requires a receive pin and **115200 baud, 8 data bits, no
+parity, 1 stop bit (8N1)**. TX is optional because the component only reads touch
+frames. ESPHome validates the referenced bus in Python before code generation;
+there is no deprecated runtime `check_uart_settings()` call. Invalid bus settings
+now fail configuration validation instead of producing a boot-time diagnostic.
+Both `uart_id` and the legacy `uart` alias remain supported (not together).
+
+Validation/build checks (run in an ESPHome Python environment):
+
+```sh
+python -m unittest discover -s tests -v
+esphome compile tests/tx_ultimate_touch_uart.yaml
+```
+
+The fixture is for compilation only; do not flash it onto an installed switch.
+Configurations using `github://abangtor/esphome-components@main` pick up the fix
+when ESPHome refreshes that external-component cache. Clean build files alone
+are not a guarantee that the source cache has refreshed.

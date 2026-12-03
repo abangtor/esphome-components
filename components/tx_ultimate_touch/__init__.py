@@ -96,6 +96,18 @@ CONFIG_SCHEMA = cv.All(_migrate_legacy_uart, cv.Schema({
 }).extend(cv.COMPONENT_SCHEMA).extend(uart.UART_DEVICE_SCHEMA))
 
 
+# Validate the referenced bus before code generation. The parser is receive-only;
+# keep TX optional, but require the panel's 115200 baud / 8N1 receive interface.
+FINAL_VALIDATE_SCHEMA = uart.final_validate_device_schema(
+    "tx_ultimate_touch",
+    baud_rate=115200,
+    data_bits=8,
+    parity="NONE",
+    stop_bits=1,
+    require_rx=True,
+)
+
+
 # ------------------------------
 #  Actions
 # ------------------------------
